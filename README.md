@@ -1,13 +1,3 @@
----
-title: KG-RAG Assistant
-emoji: 🕸️
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # 🕸️ Knowledge Graph-based RAG Assistant
 
 An AI web application that answers questions over a document collection by combining a
@@ -15,7 +5,7 @@ An AI web application that answers questions over a document collection by combi
 and returns answers with **page-level citations**. It refuses to answer when the documents
 don't contain the answer, and asks for clarification when a question is ambiguous.
 
-> **Live demo:** `<your Hugging Face Space URL>`  ·  **Course:** Neural Networks and Deep Learning Lab, Project 17
+> **Live demo:** https://kg-rag-sargun.streamlit.app  ·  **Course:** Neural Networks and Deep Learning Lab, Project 17
 
 ## Why a knowledge graph?
 
@@ -76,9 +66,9 @@ flowchart LR
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (384-dim, CPU) | Apache-2.0 |
 | Vector index | NumPy exact cosine search | BSD |
 | Knowledge graph | NetworkX `MultiDiGraph`, RapidFuzz | BSD, MIT |
-| LLM | Any OpenAI-compatible API; default Groq `llama-3.3-70b-versatile` | Llama 3.3 Community Licence |
+| LLM | Any OpenAI-compatible API; default Groq `openai/gpt-oss-120b` | Apache-2.0 |
 | PDF parsing | pypdf | BSD |
-| Deployment | Docker on Hugging Face Spaces | — |
+| Deployment | Streamlit Community Cloud (Dockerfile also provided) | — |
 
 **Why these choices?** NumPy exact search is instant for a few thousand chunks and is easy to
 inspect (FAISS/Chroma would only matter at much larger scale). NetworkX keeps the graph in a single
@@ -114,19 +104,33 @@ docs/                       step-by-step guide and code explanation
 ## Setup (local)
 
 ```bash
-git clone <your-repo-url> && cd kg-rag-assistant
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+git clone https://github.com/sargun1204-design/kg-rag-assistant.git && cd kg-rag-assistant
+python -m venv .venv
+.venv\Scripts\activate            # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # then put your LLM API key and an admin token in .env
+copy .env.example .env             # Mac/Linux: cp .env.example .env  -> then add your API key and an admin token
 
-python -m scripts.build_index          # build the knowledge base from data/sample_docs
-uvicorn app.api:app --reload --port 8000           # terminal 1: backend  (API docs: localhost:8000/docs)
-streamlit run frontend/streamlit_app.py            # terminal 2: UI       (localhost:8501)
+python -m scripts.build_index                      # build the knowledge base from data/sample_docs
+python -m streamlit run frontend/streamlit_app.py  # opens localhost:8501 (starts the backend automatically)
 ```
+
+Optional: run the backend on its own to use the API directly (docs at `localhost:8000/docs`):
+`python -m uvicorn app.api:app --reload --port 8000`. If it is running, the UI uses it instead of starting its own.
 
 Use your own documents: `python -m scripts.build_index --docs path/to/folder --fresh`.
 
-Run tests (offline, no API key needed): `pytest -q`
+Run tests (offline, no API key needed): `python -m pytest -q`
+
+## Deployment
+
+Live on Streamlit Community Cloud: https://kg-rag-sargun.streamlit.app
+
+Streamlit Community Cloud runs a single process, so `frontend/streamlit_app.py` starts the FastAPI
+backend itself on a background thread (port 8000) when no backend is already running.
+Secrets (`LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `ADMIN_TOKEN`) are set in the app's
+Settings → Secrets and are never stored in the repository; the backend reads them at call time.
+The committed index in `data/index/` is loaded at start-up. A `Dockerfile` is also included
+for hosting the app in a container.
 
 ## API
 
@@ -151,7 +155,7 @@ multi-hop retrieval. The pipeline works on any PDF/TXT/MD collection.
 ## Evaluation
 
 ```bash
-python -m eval.run_eval --sleep 1          # ~108 LLM calls (36 questions × 3 modes)
+python -m eval.run_eval --sleep 5          # ~108 LLM calls (36 questions × 3 modes)
 python -m eval.triple_quality sample --n 50    # then label the CSV by hand
 python -m eval.triple_quality score eval/results/triples_to_label.csv
 ```
@@ -188,7 +192,7 @@ extraction errors, ambiguous questions answered directly.)
 - **Hallucination** is reduced, not eliminated: always check the cited sources.
 - **Stale information:** answers are only as current as the indexed documents. Updating means re-uploading the file, which replaces its chunks and graph edges.
 - **Access control** is a single admin token for uploads and deletions; all users can query all documents. There are no per-user permissions.
-- **Deployment storage is temporary:** on Hugging Face Spaces, documents uploaded at runtime are lost when the Space restarts. The committed index in `data/index/` is always reloaded.
+- **Deployment storage is temporary:** on Streamlit Community Cloud, documents uploaded at runtime are lost when the app restarts. The committed index in `data/index/` is always reloaded.
 - Tables, images and scanned PDFs (without a text layer) are not parsed.
 
 ## Responsible use
@@ -199,6 +203,10 @@ are never committed.
 
 ## Contribution & AI-assistance disclosure
 
-Individual project by `<your name>` (all design, implementation, evaluation and deployment).
-AI coding assistants were used to help write parts of the code and documentation; all code was
-reviewed, tested and is understood by the author. `<Edit this to reflect exactly what you used.>`
+Individual project by **Sargun** (team of one): problem definition, setup, knowledge-base
+construction, testing, evaluation, deployment and documentation.
+
+**AI-assistance disclosure:** an AI assistant (Claude, by Anthropic) was used to generate most of
+the initial code, the sample documents, the test questions and the documentation. The author set up,
+ran, debugged and deployed the system, ran the evaluation, and reviewed and tested the code.
+<Edit this paragraph so it describes exactly what you did yourself and what the assistant did.>
