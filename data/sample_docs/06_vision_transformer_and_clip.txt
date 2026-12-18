@@ -1,0 +1,9 @@
+Vision Transformers and Multimodal Models
+
+The Vision Transformer (ViT) was introduced in 2020 by Alexey Dosovitskiy and colleagues at Google Research in the paper "An Image is Worth 16x16 Words". ViT splits an image into fixed-size patches of 16 by 16 pixels, flattens each patch into a vector, and feeds the sequence of patch embeddings into a standard Transformer encoder. ViT performs best when it is pre-trained on very large datasets; the authors used the JFT-300M dataset for pre-training.
+
+CLIP, short for Contrastive Language-Image Pre-training, was released by OpenAI in 2021 in work led by Alec Radford. CLIP trains an image encoder and a text encoder together with a contrastive objective so that matching image and caption pairs have similar embeddings. It was trained on 400 million image-text pairs collected from the internet.
+
+The image encoder of CLIP can be either a ResNet or a Vision Transformer. Because CLIP learns a shared embedding space for images and text, it can perform zero-shot image classification: the class names are written as text prompts, and the image is assigned to the prompt whose embedding is most similar.
+
+CLIP is widely used for text-to-image search, in which a natural-language query is embedded and compared against the embeddings of a collection of images.

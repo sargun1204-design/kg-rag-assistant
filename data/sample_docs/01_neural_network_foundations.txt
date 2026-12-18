@@ -1,0 +1,11 @@
+Foundations of Neural Networks
+
+The perceptron was introduced by Frank Rosenblatt in 1958 while he worked at the Cornell Aeronautical Laboratory. The perceptron is a single-layer linear classifier that learns its weights from labelled examples. Because a single perceptron can only separate data with a straight line, it cannot learn functions such as XOR.
+
+Multi-layer networks became practical once backpropagation was popularised. In 1986, David Rumelhart, Geoffrey Hinton and Ronald Williams published the paper "Learning representations by back-propagating errors" in the journal Nature. Backpropagation computes the gradient of the loss with respect to every weight by applying the chain rule backwards through the network, and the gradients are then used by gradient descent to update the weights.
+
+Recurrent neural networks (RNNs) process sequences by keeping a hidden state, but plain RNNs suffer from the vanishing gradient problem, which makes long-range dependencies hard to learn. The Long Short-Term Memory (LSTM) network was proposed by Sepp Hochreiter and Jurgen Schmidhuber in 1997 to address the vanishing gradient problem. An LSTM cell uses input, forget and output gates to control what information is stored in its memory cell.
+
+Convolutional neural networks (CNNs) apply learned filters across an image so that the same feature detector is reused at every position. LeNet-5, described by Yann LeCun and colleagues at AT&T in 1998, used convolution and subsampling layers to recognise handwritten digits. LeNet-5 was evaluated on the MNIST dataset, which contains 70,000 images of handwritten digits split into 60,000 training images and 10,000 test images.
+
+Geoffrey Hinton spent much of his career at the University of Toronto. Yoshua Bengio is a professor at the Universite de Montreal and founded the Mila research institute. Hinton, LeCun and Bengio jointly received the 2018 ACM Turing Award for conceptual and engineering breakthroughs that made deep neural networks a critical part of computing.

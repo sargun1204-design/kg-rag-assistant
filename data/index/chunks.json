@@ -1,0 +1,128 @@
+[
+ {
+  "chunk_id": "01_neural_network_foundations.txt::p1::c0",
+  "doc_id": "01_neural_network_foundations.txt",
+  "page": 1,
+  "text": "Foundations of Neural Networks The perceptron was introduced by Frank Rosenblatt in 1958 while he worked at the Cornell Aeronautical Laboratory. The perceptron is a single-layer linear classifier that learns its weights from labelled examples. Because a single perceptron can only separate data with a straight line, it cannot learn functions such as XOR. Multi-layer networks became practical once backpropagation was popularised. In 1986, David Rumelhart, Geoffrey Hinton and Ronald Williams published the paper \"Learning representations by back-propagating errors\" in the journal Nature."
+ },
+ {
+  "chunk_id": "01_neural_network_foundations.txt::p1::c1",
+  "doc_id": "01_neural_network_foundations.txt",
+  "page": 1,
+  "text": "David Rumelhart, Geoffrey Hinton and Ronald Williams published the paper \"Learning representations by back-propagating errors\" in the journal Nature. Backpropagation computes the gradient of the loss with respect to every weight by applying the chain rule backwards through the network, and the gradients are then used by gradient descent to update the weights. Recurrent neural networks (RNNs) process sequences by keeping a hidden state, but plain RNNs suffer from the vanishing gradient problem, which makes long-range dependencies hard to learn. The Long Short-Term Memory (LSTM) network was proposed by Sepp Hochreiter and Jurgen Schmidhuber in 1997 to address the vanishing gradient problem."
+ },
+ {
+  "chunk_id": "01_neural_network_foundations.txt::p1::c2",
+  "doc_id": "01_neural_network_foundations.txt",
+  "page": 1,
+  "text": "The Long Short-Term Memory (LSTM) network was proposed by Sepp Hochreiter and Jurgen Schmidhuber in 1997 to address the vanishing gradient problem. An LSTM cell uses input, forget and output gates to control what information is stored in its memory cell. Convolutional neural networks (CNNs) apply learned filters across an image so that the same feature detector is reused at every position. LeNet-5, described by Yann LeCun and colleagues at AT&T in 1998, used convolution and subsampling layers to recognise handwritten digits. LeNet-5 was evaluated on the MNIST dataset, which contains 70,000 images of handwritten digits split into 60,000 training images and 10,000 test images. Geoffrey Hinton spent much of his career at the University of Toronto."
+ },
+ {
+  "chunk_id": "01_neural_network_foundations.txt::p1::c3",
+  "doc_id": "01_neural_network_foundations.txt",
+  "page": 1,
+  "text": "handwritten digits split into 60,000 training images and 10,000 test images. Geoffrey Hinton spent much of his career at the University of Toronto. Yoshua Bengio is a professor at the Universite de Montreal and founded the Mila research institute. Hinton, LeCun and Bengio jointly received the 2018 ACM Turing Award for conceptual and engineering breakthroughs that made deep neural networks a critical part of computing."
+ },
+ {
+  "chunk_id": "02_imagenet_and_alexnet.txt::p1::c0",
+  "doc_id": "02_imagenet_and_alexnet.txt",
+  "page": 1,
+  "text": "ImageNet and the Deep Learning Breakthrough in Computer Vision ImageNet is a large image database organised according to the WordNet hierarchy. The project was led by Fei-Fei Li, who began it at Princeton University and continued it at Stanford University. ImageNet contains more than 14 million labelled images covering over 20,000 categories. The ImageNet Large Scale Visual Recognition Challenge (ILSVRC) ran every year from 2010 to 2017. Its classification task used a subset of ImageNet with 1,000 classes and about 1.2 million training images. Results were usually reported as top-5 error: the percentage of test images whose correct label is not among the model's five most likely predictions. AlexNet won ILSVRC 2012."
+ },
+ {
+  "chunk_id": "02_imagenet_and_alexnet.txt::p1::c1",
+  "doc_id": "02_imagenet_and_alexnet.txt",
+  "page": 1,
+  "text": "as top-5 error: the percentage of test images whose correct label is not among the model's five most likely predictions. AlexNet won ILSVRC 2012. AlexNet was created by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton at the University of Toronto. It achieved a top-5 error of 15.3 percent, while the second-best entry had 26.2 percent. AlexNet has about 60 million parameters and was trained on two NVIDIA GTX 580 GPUs. Its design used the ReLU activation function, which trains faster than sigmoid or tanh, and it used dropout in the fully connected layers to reduce overfitting. After AlexNet, CNNs dominated the competition. In 2014, GoogLeNet, designed by Christian Szegedy and colleagues at Google, won the ILSVRC 2014 classification task."
+ },
+ {
+  "chunk_id": "02_imagenet_and_alexnet.txt::p1::c2",
+  "doc_id": "02_imagenet_and_alexnet.txt",
+  "page": 1,
+  "text": "CNNs dominated the competition. In 2014, GoogLeNet, designed by Christian Szegedy and colleagues at Google, won the ILSVRC 2014 classification task. GoogLeNet is 22 layers deep and is built from Inception modules, which run convolutions of several filter sizes in parallel. Also in 2014, Karen Simonyan and Andrew Zisserman of the Visual Geometry Group at the University of Oxford introduced VGGNet, which showed that stacking many small 3x3 convolution filters gives strong accuracy. VGGNet was the runner-up in the 2014 classification task."
+ },
+ {
+  "chunk_id": "03_training_techniques_and_resnet.txt::p1::c0",
+  "doc_id": "03_training_techniques_and_resnet.txt",
+  "page": 1,
+  "text": "Training Techniques and Residual Networks Dropout is a regularisation technique in which randomly selected neurons are ignored during each training step, so the network cannot rely on any single neuron. The definitive dropout paper was published in the Journal of Machine Learning Research in 2014 by Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever and Ruslan Salakhutdinov of the University of Toronto. Batch normalization was introduced in 2015 by Sergey Ioffe and Christian Szegedy at Google. Batch normalization normalises the inputs of each layer using the mean and variance of the current mini-batch. It allows higher learning rates and makes training deep networks faster and more stable."
+ },
+ {
+  "chunk_id": "03_training_techniques_and_resnet.txt::p1::c1",
+  "doc_id": "03_training_techniques_and_resnet.txt",
+  "page": 1,
+  "text": "layer using the mean and variance of the current mini-batch. It allows higher learning rates and makes training deep networks faster and more stable. The Adam optimizer was proposed by Diederik Kingma and Jimmy Ba and published at ICLR 2015. Adam keeps running estimates of the first moment (mean) and second moment (uncentred variance) of each gradient and uses them to adapt the learning rate of every parameter individually. Very deep plain networks are difficult to train: adding more layers can make even the training error worse. This is called the degradation problem. The Residual Network (ResNet) was introduced in 2015 by Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun at Microsoft Research."
+ },
+ {
+  "chunk_id": "03_training_techniques_and_resnet.txt::p1::c2",
+  "doc_id": "03_training_techniques_and_resnet.txt",
+  "page": 1,
+  "text": "problem. The Residual Network (ResNet) was introduced in 2015 by Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun at Microsoft Research. ResNet adds skip connections, also called residual connections, that let a block learn a residual function and pass its input directly to its output. ResNet uses batch normalization after each convolution. ResNet won the ILSVRC 2015 classification task with a top-5 error of 3.57 percent using an ensemble of networks. The deepest ResNet entered in the competition had 152 layers. The ResNet paper received the best paper award at CVPR 2016. Residual connections were later adopted by the Transformer architecture."
+ },
+ {
+  "chunk_id": "04_attention_and_transformer.txt::p1::c0",
+  "doc_id": "04_attention_and_transformer.txt",
+  "page": 1,
+  "text": "Attention and the Transformer Early neural machine translation systems used an encoder RNN to compress a whole source sentence into a single fixed-length vector, which then had to be decoded by another RNN. In 2014, Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio proposed an attention mechanism for neural machine translation. Their attention mechanism lets the decoder look at all encoder hidden states and weight them by relevance at every output step. The Transformer was introduced in 2017 in the paper \"Attention Is All You Need\" by Ashish Vaswani and seven co-authors from Google Brain and Google Research. The paper was presented at the NeurIPS 2017 conference."
+ },
+ {
+  "chunk_id": "04_attention_and_transformer.txt::p1::c1",
+  "doc_id": "04_attention_and_transformer.txt",
+  "page": 1,
+  "text": "All You Need\" by Ashish Vaswani and seven co-authors from Google Brain and Google Research. The paper was presented at the NeurIPS 2017 conference. The Transformer removes recurrence entirely and relies on self-attention, in which every token in a sequence attends to every other token. The Transformer uses multi-head attention, which runs several attention operations in parallel so that different heads can focus on different relationships. Because self-attention has no built-in notion of order, the Transformer adds positional encodings to the token embeddings. The original model has an encoder-decoder structure, and each layer combines attention with a feed-forward network, residual connections and layer normalization. The Transformer was first evaluated on machine translation."
+ },
+ {
+  "chunk_id": "04_attention_and_transformer.txt::p1::c2",
+  "doc_id": "04_attention_and_transformer.txt",
+  "page": 1,
+  "text": "attention with a feed-forward network, residual connections and layer normalization. The Transformer was first evaluated on machine translation. On the WMT 2014 English-to-German translation task it reached a BLEU score of 28.4, which was better than previous systems, and it trained much faster than recurrent models because self-attention can be computed in parallel across all positions in a sequence."
+ },
+ {
+  "chunk_id": "05_bert_and_gpt.txt::p1::c0",
+  "doc_id": "05_bert_and_gpt.txt",
+  "page": 1,
+  "text": "Pre-trained Language Models: BERT and GPT BERT, which stands for Bidirectional Encoder Representations from Transformers, was released in 2018 by Jacob Devlin and colleagues at Google AI Language. BERT is an encoder-only model based on the Transformer. It is pre-trained with two objectives: masked language modelling, in which some input tokens are hidden and the model predicts them from context on both sides, and next sentence prediction. BERT was pre-trained on the BooksCorpus and English Wikipedia, and it is then fine-tuned for tasks such as question answering and sentence classification. GPT, short for Generative Pre-trained Transformer, was introduced by OpenAI in 2018 in a paper led by Alec Radford. GPT is a decoder-only Transformer trained to predict the next token in a sequence."
+ },
+ {
+  "chunk_id": "05_bert_and_gpt.txt::p1::c1",
+  "doc_id": "05_bert_and_gpt.txt",
+  "page": 1,
+  "text": "was introduced by OpenAI in 2018 in a paper led by Alec Radford. GPT is a decoder-only Transformer trained to predict the next token in a sequence. This approach is called generative pre-training. OpenAI released GPT-2 in 2019 with 1.5 billion parameters. OpenAI described GPT-3 in 2020 in the paper \"Language Models are Few-Shot Learners\"; it has 175 billion parameters and showed that a large model can perform new tasks from a few examples given in the prompt, which is known as in-context learning. OpenAI was founded in December 2015. Ilya Sutskever was one of its co-founders and served as its chief scientist. The key difference between the two families is the attention direction."
+ },
+ {
+  "chunk_id": "05_bert_and_gpt.txt::p1::c2",
+  "doc_id": "05_bert_and_gpt.txt",
+  "page": 1,
+  "text": "Ilya Sutskever was one of its co-founders and served as its chief scientist. The key difference between the two families is the attention direction. BERT reads the whole input at once and is suited to understanding tasks, while GPT generates text from left to right and is suited to generation tasks."
+ },
+ {
+  "chunk_id": "06_vision_transformer_and_clip.txt::p1::c0",
+  "doc_id": "06_vision_transformer_and_clip.txt",
+  "page": 1,
+  "text": "Vision Transformers and Multimodal Models The Vision Transformer (ViT) was introduced in 2020 by Alexey Dosovitskiy and colleagues at Google Research in the paper \"An Image is Worth 16x16 Words\". ViT splits an image into fixed-size patches of 16 by 16 pixels, flattens each patch into a vector, and feeds the sequence of patch embeddings into a standard Transformer encoder. ViT performs best when it is pre-trained on very large datasets; the authors used the JFT-300M dataset for pre-training. CLIP, short for Contrastive Language-Image Pre-training, was released by OpenAI in 2021 in work led by Alec Radford. CLIP trains an image encoder and a text encoder together with a contrastive objective so that matching image and caption pairs have similar embeddings."
+ },
+ {
+  "chunk_id": "06_vision_transformer_and_clip.txt::p1::c1",
+  "doc_id": "06_vision_transformer_and_clip.txt",
+  "page": 1,
+  "text": "trains an image encoder and a text encoder together with a contrastive objective so that matching image and caption pairs have similar embeddings. It was trained on 400 million image-text pairs collected from the internet. The image encoder of CLIP can be either a ResNet or a Vision Transformer. Because CLIP learns a shared embedding space for images and text, it can perform zero-shot image classification: the class names are written as text prompts, and the image is assigned to the prompt whose embedding is most similar. CLIP is widely used for text-to-image search, in which a natural-language query is embedded and compared against the embeddings of a collection of images."
+ },
+ {
+  "chunk_id": "07_rag_and_efficient_finetuning.txt::p1::c0",
+  "doc_id": "07_rag_and_efficient_finetuning.txt",
+  "page": 1,
+  "text": "Retrieval-Augmented Generation and Efficient Fine-Tuning BART is a sequence-to-sequence model introduced in 2019 by Mike Lewis and colleagues at Facebook AI. BART is pre-trained as a denoising autoencoder: text is corrupted and the model learns to reconstruct the original. Dense Passage Retrieval (DPR) was introduced in 2020 by Vladimir Karpukhin and colleagues at Facebook AI. DPR encodes questions and passages with two separate BERT encoders and retrieves passages by the inner product of their embeddings. Retrieval-Augmented Generation (RAG) was introduced in 2020 by Patrick Lewis and colleagues from Facebook AI Research, University College London and New York University. RAG combines a retriever with a generator."
+ },
+ {
+  "chunk_id": "07_rag_and_efficient_finetuning.txt::p1::c1",
+  "doc_id": "07_rag_and_efficient_finetuning.txt",
+  "page": 1,
+  "text": "Patrick Lewis and colleagues from Facebook AI Research, University College London and New York University. RAG combines a retriever with a generator. The retriever is DPR, which fetches relevant passages from a dense index of Wikipedia, and the generator is BART, which writes the answer conditioned on the retrieved passages. Because knowledge is stored in the index rather than only in model weights, the knowledge can be updated by replacing the documents in the index. LoRA, which stands for Low-Rank Adaptation, was introduced in 2021 by Edward Hu and colleagues at Microsoft. LoRA freezes the weights of a pre-trained model and injects small trainable low-rank matrices into its layers."
+ },
+ {
+  "chunk_id": "07_rag_and_efficient_finetuning.txt::p1::c2",
+  "doc_id": "07_rag_and_efficient_finetuning.txt",
+  "page": 1,
+  "text": "Edward Hu and colleagues at Microsoft. LoRA freezes the weights of a pre-trained model and injects small trainable low-rank matrices into its layers. For GPT-3 175B, the authors reported that LoRA reduces the number of trainable parameters by about 10,000 times compared with full fine-tuning. QLoRA was introduced in 2023 by Tim Dettmers and colleagues at the University of Washington. QLoRA extends LoRA by keeping the frozen base model in 4-bit precision using a data type called 4-bit NormalFloat. With QLoRA, a 65-billion-parameter model can be fine-tuned on a single 48 GB GPU."
+ }
+]

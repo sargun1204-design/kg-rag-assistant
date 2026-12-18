@@ -1,0 +1,11 @@
+Retrieval-Augmented Generation and Efficient Fine-Tuning
+
+BART is a sequence-to-sequence model introduced in 2019 by Mike Lewis and colleagues at Facebook AI. BART is pre-trained as a denoising autoencoder: text is corrupted and the model learns to reconstruct the original.
+
+Dense Passage Retrieval (DPR) was introduced in 2020 by Vladimir Karpukhin and colleagues at Facebook AI. DPR encodes questions and passages with two separate BERT encoders and retrieves passages by the inner product of their embeddings.
+
+Retrieval-Augmented Generation (RAG) was introduced in 2020 by Patrick Lewis and colleagues from Facebook AI Research, University College London and New York University. RAG combines a retriever with a generator. The retriever is DPR, which fetches relevant passages from a dense index of Wikipedia, and the generator is BART, which writes the answer conditioned on the retrieved passages. Because knowledge is stored in the index rather than only in model weights, the knowledge can be updated by replacing the documents in the index.
+
+LoRA, which stands for Low-Rank Adaptation, was introduced in 2021 by Edward Hu and colleagues at Microsoft. LoRA freezes the weights of a pre-trained model and injects small trainable low-rank matrices into its layers. For GPT-3 175B, the authors reported that LoRA reduces the number of trainable parameters by about 10,000 times compared with full fine-tuning.
+
+QLoRA was introduced in 2023 by Tim Dettmers and colleagues at the University of Washington. QLoRA extends LoRA by keeping the frozen base model in 4-bit precision using a data type called 4-bit NormalFloat. With QLoRA, a 65-billion-parameter model can be fine-tuned on a single 48 GB GPU.

@@ -1,0 +1,9 @@
+Pre-trained Language Models: BERT and GPT
+
+BERT, which stands for Bidirectional Encoder Representations from Transformers, was released in 2018 by Jacob Devlin and colleagues at Google AI Language. BERT is an encoder-only model based on the Transformer. It is pre-trained with two objectives: masked language modelling, in which some input tokens are hidden and the model predicts them from context on both sides, and next sentence prediction. BERT was pre-trained on the BooksCorpus and English Wikipedia, and it is then fine-tuned for tasks such as question answering and sentence classification.
+
+GPT, short for Generative Pre-trained Transformer, was introduced by OpenAI in 2018 in a paper led by Alec Radford. GPT is a decoder-only Transformer trained to predict the next token in a sequence. This approach is called generative pre-training. OpenAI released GPT-2 in 2019 with 1.5 billion parameters. OpenAI described GPT-3 in 2020 in the paper "Language Models are Few-Shot Learners"; it has 175 billion parameters and showed that a large model can perform new tasks from a few examples given in the prompt, which is known as in-context learning.
+
+OpenAI was founded in December 2015. Ilya Sutskever was one of its co-founders and served as its chief scientist.
+
+The key difference between the two families is the attention direction. BERT reads the whole input at once and is suited to understanding tasks, while GPT generates text from left to right and is suited to generation tasks.

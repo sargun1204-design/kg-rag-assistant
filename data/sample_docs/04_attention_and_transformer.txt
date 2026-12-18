@@ -1,0 +1,9 @@
+Attention and the Transformer
+
+Early neural machine translation systems used an encoder RNN to compress a whole source sentence into a single fixed-length vector, which then had to be decoded by another RNN. In 2014, Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio proposed an attention mechanism for neural machine translation. Their attention mechanism lets the decoder look at all encoder hidden states and weight them by relevance at every output step.
+
+The Transformer was introduced in 2017 in the paper "Attention Is All You Need" by Ashish Vaswani and seven co-authors from Google Brain and Google Research. The paper was presented at the NeurIPS 2017 conference. The Transformer removes recurrence entirely and relies on self-attention, in which every token in a sequence attends to every other token.
+
+The Transformer uses multi-head attention, which runs several attention operations in parallel so that different heads can focus on different relationships. Because self-attention has no built-in notion of order, the Transformer adds positional encodings to the token embeddings. The original model has an encoder-decoder structure, and each layer combines attention with a feed-forward network, residual connections and layer normalization.
+
+The Transformer was first evaluated on machine translation. On the WMT 2014 English-to-German translation task it reached a BLEU score of 28.4, which was better than previous systems, and it trained much faster than recurrent models because self-attention can be computed in parallel across all positions in a sequence.

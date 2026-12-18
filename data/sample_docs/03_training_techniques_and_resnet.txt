@@ -1,0 +1,11 @@
+Training Techniques and Residual Networks
+
+Dropout is a regularisation technique in which randomly selected neurons are ignored during each training step, so the network cannot rely on any single neuron. The definitive dropout paper was published in the Journal of Machine Learning Research in 2014 by Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever and Ruslan Salakhutdinov of the University of Toronto.
+
+Batch normalization was introduced in 2015 by Sergey Ioffe and Christian Szegedy at Google. Batch normalization normalises the inputs of each layer using the mean and variance of the current mini-batch. It allows higher learning rates and makes training deep networks faster and more stable.
+
+The Adam optimizer was proposed by Diederik Kingma and Jimmy Ba and published at ICLR 2015. Adam keeps running estimates of the first moment (mean) and second moment (uncentred variance) of each gradient and uses them to adapt the learning rate of every parameter individually.
+
+Very deep plain networks are difficult to train: adding more layers can make even the training error worse. This is called the degradation problem. The Residual Network (ResNet) was introduced in 2015 by Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun at Microsoft Research. ResNet adds skip connections, also called residual connections, that let a block learn a residual function and pass its input directly to its output. ResNet uses batch normalization after each convolution.
+
+ResNet won the ILSVRC 2015 classification task with a top-5 error of 3.57 percent using an ensemble of networks. The deepest ResNet entered in the competition had 152 layers. The ResNet paper received the best paper award at CVPR 2016. Residual connections were later adopted by the Transformer architecture.

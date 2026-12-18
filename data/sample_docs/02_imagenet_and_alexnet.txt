@@ -1,0 +1,9 @@
+ImageNet and the Deep Learning Breakthrough in Computer Vision
+
+ImageNet is a large image database organised according to the WordNet hierarchy. The project was led by Fei-Fei Li, who began it at Princeton University and continued it at Stanford University. ImageNet contains more than 14 million labelled images covering over 20,000 categories.
+
+The ImageNet Large Scale Visual Recognition Challenge (ILSVRC) ran every year from 2010 to 2017. Its classification task used a subset of ImageNet with 1,000 classes and about 1.2 million training images. Results were usually reported as top-5 error: the percentage of test images whose correct label is not among the model's five most likely predictions.
+
+AlexNet won ILSVRC 2012. AlexNet was created by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton at the University of Toronto. It achieved a top-5 error of 15.3 percent, while the second-best entry had 26.2 percent. AlexNet has about 60 million parameters and was trained on two NVIDIA GTX 580 GPUs. Its design used the ReLU activation function, which trains faster than sigmoid or tanh, and it used dropout in the fully connected layers to reduce overfitting.
+
+After AlexNet, CNNs dominated the competition. In 2014, GoogLeNet, designed by Christian Szegedy and colleagues at Google, won the ILSVRC 2014 classification task. GoogLeNet is 22 layers deep and is built from Inception modules, which run convolutions of several filter sizes in parallel. Also in 2014, Karen Simonyan and Andrew Zisserman of the Visual Geometry Group at the University of Oxford introduced VGGNet, which showed that stacking many small 3x3 convolution filters gives strong accuracy. VGGNet was the runner-up in the 2014 classification task.
