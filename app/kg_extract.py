@@ -61,7 +61,8 @@ def _clean(result):
 
 
 def extract_from_chunk(text: str, use_cache=True):
-    key = f"{config.EXTRACT_MODEL}::{text_hash(text)}"
+    model = config.llm_settings()["extract_model"]
+    key = f"{model}::{text_hash(text)}"
     cache_file = config.CACHE_DIR / f"kg_{text_hash(key)}.json"
     if use_cache and cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
@@ -70,6 +71,6 @@ def extract_from_chunk(text: str, use_cache=True):
         {"role": "system", "content": "You are a precise information-extraction system that outputs only JSON."},
         {"role": "user", "content": EXTRACTION_PROMPT.format(types=", ".join(ENTITY_TYPES), text=text)},
     ]
-    result = _clean(llm.chat_json(messages, model=config.EXTRACT_MODEL))
+    result = _clean(llm.chat_json(messages, model=model))
     cache_file.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
     return result

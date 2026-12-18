@@ -10,18 +10,23 @@ import time
 from app import config
 
 _client = None
+_client_key = None
 
 
 def get_client():
-    global _client
-    if _client is None:
-        if not config.LLM_API_KEY:
-            raise RuntimeError(
-                "LLM_API_KEY is not set. Copy .env.example to .env and add your key."
-            )
+    """Create (or re-create, if the key changed) the API client."""
+    global _client, _client_key
+    cfg = config.llm_settings()
+    if not cfg["api_key"]:
+        raise RuntimeError(
+            "LLM_API_KEY is not set. Locally: put it in .env. On Streamlit Cloud: add it under "
+            "Manage app > Settings > Secrets, then reboot the app."
+        )
+    if _client is None or _client_key != (cfg["api_key"], cfg["base_url"]):
         from openai import OpenAI
 
-        _client = OpenAI(api_key=config.LLM_API_KEY, base_url=config.LLM_BASE_URL)
+        _client = OpenAI(api_key=cfg["api_key"], base_url=cfg["base_url"])
+        _client_key = (cfg["api_key"], cfg["base_url"])
     return _client
 
 
@@ -32,7 +37,7 @@ def chat(messages, model=None, temperature=0.0, max_tokens=1024, retries=4):
     for attempt in range(retries):
         try:
             resp = client.chat.completions.create(
-                model=model or config.LLM_MODEL,
+                model=model or config.llm_settings()["model"],
                 messages=messages,
                 temperature=temperature,
                 max_tokens=max_tokens,

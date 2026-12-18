@@ -17,11 +17,22 @@ INDEX_DIR = Path(os.getenv("INDEX_DIR", DATA_DIR / "index"))
 CACHE_DIR = Path(os.getenv("CACHE_DIR", DATA_DIR / "cache"))
 
 # --- LLM (any OpenAI-compatible API: Groq, OpenAI, Gemini, Together, local Ollama...) ---
-LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
-# A cheaper/faster model for bulk triple extraction (defaults to the main model)
-EXTRACT_MODEL = os.getenv("EXTRACT_MODEL", LLM_MODEL)
+DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+
+
+def llm_settings():
+    """Read the LLM settings at call time (not at import time), so a key that is added
+    after start-up - e.g. Streamlit Cloud secrets - is still picked up."""
+    model = os.getenv("LLM_MODEL", DEFAULT_MODEL)
+    return {
+        "api_key": os.getenv("LLM_API_KEY", ""),
+        "base_url": os.getenv("LLM_BASE_URL", DEFAULT_BASE_URL),
+        "model": model,
+        # optional cheaper/faster model for bulk triple extraction
+        "extract_model": os.getenv("EXTRACT_MODEL", model),
+    }
+
 
 # --- Embeddings ---
 # "sentence-transformers" (real model) or "hash" (tiny offline fallback used in tests)

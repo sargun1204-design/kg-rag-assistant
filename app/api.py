@@ -50,7 +50,8 @@ def check_admin(token):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "llm_configured": bool(config.LLM_API_KEY), "model": config.LLM_MODEL,
+    cfg = config.llm_settings()
+    return {"status": "ok", "llm_configured": bool(cfg["api_key"]), "model": cfg["model"],
             "chunks": len(kb.vectors.chunks), "entities": kb.graph.g.number_of_nodes()}
 
 

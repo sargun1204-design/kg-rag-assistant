@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
 try:
     for _k, _v in st.secrets.items():
         if isinstance(_v, (str, int, float)):
-            os.environ.setdefault(_k, str(_v))
+            os.environ[_k] = str(_v)
 except Exception:
     pass  # no secrets file locally -> .env is used instead
 
