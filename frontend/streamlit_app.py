@@ -5,26 +5,75 @@ Run:  streamlit run frontend/streamlit_app.py
 """
 import os
 import re
+import socket
+import sys
+import threading
 import time
+from pathlib import Path
 
 import requests
 import streamlit as st
 from pyvis.network import Network
 
+st.set_page_config(page_title="KG-RAG Assistant", page_icon="🕸️", layout="wide")
+
+# Make the project root importable (Streamlit only adds the frontend/ folder to the path)
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# On Streamlit Community Cloud, secrets are set in the app settings; copy them into
+# environment variables so the backend (app/config.py) can read them.
+try:
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, (str, int, float)):
+            os.environ.setdefault(_k, str(_v))
+except Exception:
+    pass  # no secrets file locally -> .env is used instead
+
 API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/")
+BACKEND_PORT = 8000
+
+
+def _port_open(port):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.5)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+@st.cache_resource(show_spinner="Starting the AI backend (first load can take a minute)...")
+def start_embedded_backend():
+    """If no backend is running (e.g. on Streamlit Cloud, which runs a single process),
+    start the FastAPI backend inside this process on a background thread.
+    Locally, if you already run uvicorn in another terminal, that one is used instead."""
+    if _port_open(BACKEND_PORT):
+        return "external"
+    import uvicorn
+    from app.api import app as fastapi_app
+
+    server = uvicorn.Server(uvicorn.Config(fastapi_app, host="127.0.0.1", port=BACKEND_PORT, log_level="warning"))
+    threading.Thread(target=server.run, daemon=True).start()
+    for _ in range(180):
+        if _port_open(BACKEND_PORT):
+            return "embedded"
+        time.sleep(1)
+    return "failed"
+
+
+if API_URL == f"http://localhost:{BACKEND_PORT}":
+    start_embedded_backend()
 TYPE_COLORS = {"Person": "#e07a5f", "Organization": "#3d5a80", "Model": "#81b29a", "Method": "#f2cc8f",
                "Concept": "#9c89b8", "Dataset": "#5fa8d3", "Paper": "#b5838d", "Task": "#6d6875",
                "Event": "#e5989b", "Other": "#adb5bd"}
 STATUS_BADGE = {"answered": ("✅ Answered", "green"), "not_found": ("🚫 Not found in documents", "orange"),
                 "ambiguous": ("❓ Ambiguous question", "violet")}
 
-st.set_page_config(page_title="KG-RAG Assistant", page_icon="🕸️", layout="wide")
 
 
 # ---------------- helpers ----------------
 def api(method, path, **kw):
     try:
-        r = requests.request(method, f"{API_URL}{path}", timeout=kw.pop("timeout", 120), **kw)
+        r = requests.request(method, f"{API_URL}{path}", timeout=kw.pop("timeout", 300), **kw)
     except requests.RequestException as e:
         st.error(f"Cannot reach the backend at {API_URL}: {e}")
         return None
